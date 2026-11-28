@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152f">
+<title>Odd One Out — Brain Break</title>
+<style>
+:root{--bg:#17152f;--panel:#242044;--panel2:#302a58;--ink:#fff9f0;--muted:#c5bddf;--pink:#ff7eb6;--yellow:#ffe08a;--mint:#8df0c7;--bad:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#42336e 0,transparent 34%),radial-gradient(circle at 90% 90%,#4a285c 0,transparent 30%),var(--bg);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
+button{font:inherit;cursor:pointer;border:0}.app{width:min(100%,520px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.brand{font-weight:900;letter-spacing:.08em;font-size:.82rem;color:var(--yellow)}.sound{background:#ffffff16;color:var(--ink);border:1px solid #ffffff25;border-radius:999px;padding:8px 12px}
+.panel{background:linear-gradient(145deg,#29234e,#211d40);border:1px solid #ffffff20;border-radius:28px;padding:clamp(20px,5vw,30px);box-shadow:0 24px 70px #08061680;position:relative;overflow:hidden}.panel:before{content:"✦";position:absolute;right:22px;top:12px;color:#ffffff18;font-size:50px;pointer-events:none}
+.center{text-align:center}.eyebrow{color:var(--pink);font-weight:800;letter-spacing:.14em;font-size:.72rem}.hero{font-size:clamp(2.3rem,10vw,4rem);line-height:1;margin:14px 0 10px}.hero span{color:var(--yellow)}.sub{color:var(--muted);line-height:1.55;margin:0 auto 22px;max-width:340px}.mascot{font-size:4.2rem;display:block;filter:drop-shadow(0 8px 0 #100d27);animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}.primary{background:linear-gradient(90deg,var(--pink),#ffad83);color:#281735;font-weight:900;padding:15px 22px;border-radius:16px;box-shadow:0 5px 0 #a84b79;transition:.15s}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #a84b79}.ghost{background:#ffffff12;color:var(--ink);border:1px solid #ffffff28;padding:12px 16px;border-radius:14px}.rules{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:20px}.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.pill{background:#ffffff13;border:1px solid #ffffff20;border-radius:999px;padding:8px 12px;font-size:.82rem;font-weight:800}.progress{height:7px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:0 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));border-radius:99px;transition:width .35s}.question{font-size:1.45rem;font-weight:900;text-align:center;margin:0 0 6px}.hint{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{aspect-ratio:1;background:linear-gradient(145deg,#40386c,#312a57);border:1px solid #ffffff22;border-radius:19px;color:white;font-size:clamp(2.1rem,9vw,3rem);display:grid;place-items:center;box-shadow:0 5px 0 #17132f;transition:transform .15s,background .2s;touch-action:manipulation}.tile:active{transform:scale(.94)}.tile:disabled{cursor:default;opacity:.82}.tile.correct{background:#17634e;border:2px solid var(--mint);animation:pop .35s}.tile.wrong{background:#762e4a;border:2px solid var(--bad);animation:shake .3s}@keyframes pop{50%{transform:scale(1.08)}}@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}.feedback{margin-top:17px;padding:14px;border-radius:16px;background:#ffffff12;line-height:1.45}.feedback.good{border:1px solid #8df0c766}.feedback.bad{border:1px solid #ff8b8b66}.feedback strong{display:block;margin-bottom:4px}.next{width:100%;margin-top:13px}.result-score{font-size:4rem;font-weight:1000;color:var(--yellow);line-height:1.1;margin:10px}.result-title{font-size:2rem;margin:8px 0}.hidden{display:none!important}.foot{text-align:center;color:#a69dbf;font-size:.72rem;margin:15px 0 0}.confetti{font-size:1.6rem;letter-spacing:8px;margin:8px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+ <div class="top"><div class="brand">✦ BRAIN BREAK CLUB</div><button class="sound" id="soundBtn" aria-label="Toggle sound">🔇 Sound off</button></div>
+ <section class="panel center" id="home">
+  <span class="mascot">🦄</span><div class="eyebrow">A TINY TEST FOR YOUR BIG BRAIN</div>
+  <h1 class="hero">ODD ONE <span>OUT!</span></h1>
+  <p class="sub">Nine little pictures. One doesn't belong. Can you spot it before your friends do?</p>
+  <button class="primary" id="playBtn">LET'S PLAY ✨</button>
+  <div class="rules"><span>🎯 3 rounds</span><span>⭐ Beat your best</span><span>📣 Challenge friends</span></div>
+ </section>
+ <section class="panel hidden" id="game">
+  <div class="hud"><span class="pill" id="roundLabel">ROUND 1 / 3</span><span class="pill">⭐ <span id="score">0</span></span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 class="question" id="question"></h2><p class="hint" id="hint"></p>
+  <div class="grid" id="grid" aria-label="Choose the odd one out"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <button class="primary next hidden" id="nextBtn">NEXT ROUND →</button>
+ </section>
+ <section class="panel center hidden" id="result">
+  <div class="confetti">🎉 ✨ 🎊</div><div class="eyebrow">YOUR BRAIN REPORT</div>
+  <h2 class="result-title" id="resultTitle">GREAT TRY!</h2><div class="result-score" id="resultScore">2/3</div>
+  <p class="sub" id="resultText"></p>
+  <p class="pill" style="display:inline-block">🏅 Best score: <span id="best">0</span>/3</p>
+  <div style="display:grid;gap:10px;margin-top:22px"><button class="primary" id="againBtn">PLAY AGAIN 🔄</button><button class="ghost" id="shareBtn">SHARE MY SCORE ↗</button></div>
+ </section>
+ <p class="foot">Made for curious minds · No sign-up · Just play!</p>
+</main>
+<script>
+const puzzles=[
+ {q:"Which one doesn't belong?",h:"Think about animals that live in water.",a:["🐬","🦈","🐳","🦁","🐙","🐠","🦀","🐢","🦭"],odd:3,why:"A lion is a land animal. The others are aquatic animals."},
+ {q:"Find the odd one out!",h:"Which one is not a way to travel?",a:["🚗","🚌","🚕","🚲","✈️","🚂","🚤","🍎","🚁"],odd:7,why:"An apple isn't a mode of transport. Definitely not a very fast one either!"},
+ {q:"Who doesn't belong here?",h:"Think about things you might spot in space or the sky.",a:["🌙","⭐","☀️","☁️","🌈","🪐","🌍","🍕","☄️"],odd:7,why:"Pizza belongs on your plate, not in the sky!"}
+];
+let round=0,score=0,locked=false,sound=false,ctx;
+const $=id=>document.getElementById(id);
+function show(id){["home","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function beep(freq=540,dur=.09){if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.start();o.stop(ctx.currentTime+dur)}catch(e){}}
+function start(){round=0;score=0;show("game");loadRound()}
+function loadRound(){locked=false;let p=puzzles[round];$("roundLabel").textContent=`ROUND ${round+1} / 3`;$("score").textContent=score;$("bar").style.width=`${round/3*100}%`;$("question").textContent=p.q;$("hint").textContent=p.h;$("feedback").className="feedback hidden";$("nextBtn").classList.add("hidden");let grid=$("grid");grid.innerHTML="";p.a.forEach((emoji,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=emoji;b.setAttribute("aria-label",`Choice ${i+1}`);b.addEventListener("click",()=>pick(i,b));grid.appendChild(b)})}
+function pick(i,btn){if(locked)return;locked=true;let p=puzzles[round],correct=i===p.odd;document.querySelectorAll(".tile").forEach((b,j)=>{b.disabled=true;if(j===p.odd)b.classList.add("correct")});if(!correct)btn.classList.add("wrong");if(correct){score++;beep(760)}else beep(190);$("score").textContent=score;$("bar").style.width=`${(round+1)/3*100}%`;let f=$("feedback");f.className="feedback "+(correct?"good":"bad");f.innerHTML=`<strong>${correct?"🎉 That's right!":"😅 Not quite!"}</strong>${p.why}`;$("nextBtn").textContent=round===2?"SEE MY RESULTS 🏆":"NEXT ROUND →";$("nextBtn").classList.remove("hidden")}
+function finish(){let best=Math.max(score,Number(localStorage.getItem("oddBest")||0));localStorage.setItem("oddBest",best);$("resultScore").textContent=`${score}/3`;$("best").textContent=best;$("resultTitle").textContent=score===3?"GENIUS EYES!":score===2?"SO CLOSE!":"THE EMOJIS WIN… FOR NOW!";$("resultText").textContent=score===3?"Perfect score! Your observation skills are on fire.":score===2?"One more and you'd have had a perfect score. Challenge a friend to beat you!":"Every brain needs a warm-up. Ready for a rematch?";show("result")}
+$("playBtn").onclick=start;$("againBtn").onclick=start;$("nextBtn").onclick=()=>{if(round===2)finish();else{round++;loadRound()}};$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Sound on":"🔇 Sound off";beep()};$("shareBtn").onclick=async()=>{let msg=`I scored ${score}/3 in Odd One Out! Can you beat me?`;try{if(navigator.share)await navigator.share({title:"Odd One Out",text:msg,url:location.href});else{await navigator.clipboard.writeText(msg+" "+location.href);$("shareBtn").textContent="COPIED! ✓"}}catch(e){}};
+</script>
+</body></html>
